@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: chatapp-frontend
-        image: trainwithshubham/chatapp-frontend
+        image: ankim628/chatgitfrontend:02
         ports:
         - containerPort: 80
         env:

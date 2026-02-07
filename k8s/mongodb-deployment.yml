@@ -12,12 +12,12 @@ spec:
     metadata:
       name: mongodb-pod
       namespace: chat-app
-      labels: 
+      labels:
         app: mongodb
     spec:
       containers:
       - name: chatapp-mongodb
-        image: mongo:latest
+        image: mongo:6.0    
         ports:
         - containerPort: 27017
         env:
@@ -25,10 +25,11 @@ spec:
           value: mongoadmin
         - name: MONGO_INITDB_ROOT_PASSWORD
           value: secret
+        volumeMounts:
+        - name: mongo-data
+          mountPath: /data/db     
       volumes:
       - name: mongo-data
         persistentVolumeClaim:
-          claimName: mongodb-pvc   
-
-
+          claimName: mongodb-pvc
 

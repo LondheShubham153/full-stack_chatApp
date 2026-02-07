@@ -17,12 +17,23 @@ spec:
     spec:
       containers:
       - name: chatapp-backend
-        image: trainwithshubham/chatapp-backend:latest
+        image: ankim628/chatgitbackendgcp:01
+        imagePullPolicy: Always
         ports:
         - containerPort: 5001
         env:
         - name: NODE_ENV
           value: production
+
+        - name: FRONTEND_URL
+          value: "http://136.114.123.245"
+
+        - name: CORS_ORIGIN
+          value: "http://136.114.123.245"
+
+        - name: COOKIE_DOMAIN
+          value: "136.114.123.245"
+
         - name: MONGODB_URI
           value: "mongodb://mongoadmin:secret@mongodb:27017/dbname?authSource=admin"
         - name: JWT_SECRET
