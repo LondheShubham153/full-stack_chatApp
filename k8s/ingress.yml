@@ -3,27 +3,24 @@ kind: Ingress
 metadata:
   name: chatapp-ingress
   namespace: chat-app
-  labels:
-    name: chatapp-ingress
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 spec:
+  ingressClassName: nginx
   rules:
   - host: chat-tws.com
     http:
       paths:
-      - pathType: Prefix
-        path: "/"
+      - path: "/"
+        pathType: Prefix
         backend:
           service:
             name: frontend
-            port: 
+            port:
               number: 80
-      - pathType: Prefix
-        path: "/api"
+
+      - path: "/api"
+        pathType: Prefix
         backend:
           service:
             name: backend
-            port: 
+            port:
               number: 5001
